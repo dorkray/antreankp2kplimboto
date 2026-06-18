@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Test</title>
+    <meta name="description" content="Sistem Antrean KP2KP Limboto">
+    <meta name="author" content="Develop By : Dhaniaffa, A., M., Rizal, A., P., Rizal, T., H.,">
+    <link rel="stylesheet" href="{{ asset('mazer/assets/css/main/app.css') }}" />
+    <style>
+        body {
+            background-color: #fff;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="card">
+            <div class="card-header">
+                <h4 class="card-title">Basic Inputs</h4>
+            </div>
+
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="basicInput">Basic Input</label>
+                            <input type="text" class="form-control" id="basicInput" placeholder="Enter email" />
+                        </div>
+
+                        <div class="form-group">
+                            <label for="helpInputTop">Input text with help</label>
+                            <small class="text-muted">eg.<i>someone@example.com</i></small>
+                            <input type="text" class="form-control" id="helpInputTop" />
+                        </div>
+
+                        <div class="form-group">
+                            <label for="helperText">With Helper Text</label>
+                            <input type="text" id="helperText" class="form-control" placeholder="Name" />
+                            <p>
+                                <small class="text-muted">Find helper text here for given textbox.</small>
+                            </p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="disabledInput">Disabled Input</label>
+                            <input type="text" class="form-control" id="disabledInput" placeholder="Disabled Text"
+                                disabled />
+                        </div>
+                        <div class="form-group">
+                            <label for="disabledInput">Readonly Input</label>
+                            <input type="text" class="form-control" id="readonlyInput" readonly="readonly"
+                                value="You can't update me :P" />
+                        </div>
+
+                        <div class="form-group">
+                            <label for="disabledInput">Static Text</label>
+                            <p class="form-control-static" id="staticInput">
+                                email@mazer.com
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-5">
+            <a class="btn btn-primary text-white" style="cursor:pointer" onclick="openTab()"><i class="fa fa-eye"></i>
+                View
+                Invoice A</a>
+            <a class="btn btn-primary text-white" style="cursor:pointer" onclick="openTab()"><i class="fa fa-eye"></i>
+                View
+                Invoice B</a>
+        </div>
+    </div>
+
+    <script src="{{ asset('mazer/assets/js/bootstrap.js') }}"></script>
+    <script src="{{ asset('mazer/assets/js/app.js') }}"></script>
+    <script type="text/javascript">
+        function openTab() {
+
+            var closeWindow = window.open("{!! route('cetakInvoice') !!}", "_blank");
+
+            setTimeout(function closeTab() {
+
+                closeWindow.close();
+
+            }, 3000);
+
+        }
+    </script>
+</body>
+
+</html>
